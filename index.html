@@ -1132,6 +1132,26 @@
       border-radius: 8px;
       border: 1px solid var(--border);
     }
+
+    /* =====================================================================
+       MOBILE OVERFLOW FIX: nothing may be wider than the phone screen
+       ===================================================================== */
+    html, body { max-width: 100%; overflow-x: hidden; }
+    @supports (overflow-x: clip) {
+      html, body { overflow-x: clip; }
+    }
+    .cal-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); min-width: 0; }
+    .brand { min-width: 0; }
+    @media (max-width: 480px) {
+      .header-inner { gap: 8px; }
+      .brand { flex: 1 1 0; gap: 6px; padding: 4px 0; }
+      .brand svg { width: 22px; height: 22px; flex: none; }
+      .brand-name { font-size: 0.82rem; line-height: 1.15; overflow-wrap: anywhere; }
+      .header-actions { flex: none; flex-wrap: nowrap; gap: 6px; }
+      .lang-btn { min-width: 34px; padding: 0 5px; font-size: 0.8rem; }
+      .icon-btn { min-width: 44px; padding: 0 8px; font-size: 0.78rem; }
+      .header-actions .btn { padding-left: 12px; padding-right: 12px; }
+    }
   </style>
 </head>
 <body>
